@@ -1,0 +1,46 @@
+// realtime-database.rules.json
+// Copy these rules to Firebase Console → Realtime Database → Rules
+
+{
+  "rules": {
+    "alluser": {
+      "$uid": {
+        // Users can read and write only their own data
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid"
+      }
+    }
+  }
+}
+
+// INSTRUCTIONS:
+// 1. Go to Firebase Console: https://console.firebase.google.com/
+// 2. Select your project: fiver-timeline
+// 3. Navigate to Realtime Database in the left menu
+// 4. If you haven't created a Realtime Database yet:
+//    - Click "Create Database"
+//    - Choose a location (us-central1 recommended)
+//    - Start in "locked mode" for security
+// 5. Click on the "Rules" tab
+// 6. Copy and paste the rules above
+// 7. Click "Publish" to apply the rules
+
+// IMPORTANT NOTES:
+// - These rules ensure users can only access their own data
+// - auth.uid is the authenticated user's ID
+// - The "alluser" node contains all user data
+// - Each user is stored under their UID: alluser/{userId}
+
+// DATABASE STRUCTURE:
+// {
+//   "alluser": {
+//     "user_id_1": {
+//       "uid": "user_id_1",
+//       "email": "user@example.com",
+//       "displayName": "User Name",
+//       "photoURL": "https://...",
+//       "createdAt": "2024-02-03T10:30:00.000Z",
+//       "lastLogin": "2024-02-03T10:30:00.000Z"
+//     }
+//   }
+// }
